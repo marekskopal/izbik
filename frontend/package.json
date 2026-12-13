@@ -13,12 +13,12 @@
     "lint-fix": "ng lint --fix"
   },
   "dependencies": {
-    "@angular/common": "^22.2.6",
-    "@angular/compiler": "^22.2.6",
-    "@angular/core": "^22.2.6",
-    "@angular/forms": "^22.2.6",
-    "@angular/platform-browser": "^22.2.6",
-    "@angular/router": "^22.2.6",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/router": "^22.3.3",
     "@ngx-translate/core": "^18.1.0",
     "@ngx-translate/http-loader": "^18.1.0",
     "jspdf": "^4.2.1",
@@ -29,23 +29,23 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.7",
+    "@analogjs/vite-plugin-angular": "^2.9.8",
     "@angular-eslint/builder": "^22.8.0",
-    "@angular/build": "^22.2.7",
-    "@angular/cli": "^22.2.7",
-    "@angular/compiler-cli": "^22.2.6",
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.3",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
     "angular-eslint": "^22.8.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
-    "sass": "^1.108.2",
+    "jsdom": "^31.2.0",
+    "playwright": "^1.66.0",
+    "sass": "^1.109.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.73.0",
-    "vitest": "^5.1.1"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }
