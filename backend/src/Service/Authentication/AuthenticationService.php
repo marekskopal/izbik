@@ -28,16 +28,18 @@ final readonly class AuthenticationService
 	public function authenticate(CredentialsDto $credentials): AuthenticationDto
 	{
 		$user = $this->userProvider->getUserByEmail($credentials->email);
-		if ($user === null) {
-			password_verify($credentials->password, self::DummyPasswordHash);
+		if ($user !== null) {
+			$this->loginAttempts->assertNotLocked($user);
+		}
 
+		// An unknown email, or an account signing in with Google only (no password), is checked against a dummy hash,
+		// so it fails like a wrong password and takes as long.
+		$verified = password_verify($credentials->password, $user->password ?? self::DummyPasswordHash);
+		if ($user === null) {
 			throw new AuthenticationException('Invalid credentials.');
 		}
 
-		$this->loginAttempts->assertNotLocked($user);
-
-		// An account signing in with Google only has no password; it fails like a wrong one.
-		if ($user->password === null || !password_verify($credentials->password, $user->password)) {
+		if ($user->password === null || !$verified) {
 			$this->loginAttempts->recordFailure($user);
 			// If this failure just tripped the lock, surface that to the caller as 429.
 			$this->loginAttempts->assertNotLocked($user);

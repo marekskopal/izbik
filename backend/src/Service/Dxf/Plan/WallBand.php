@@ -64,7 +64,7 @@ final readonly class WallBand
 			}
 		}
 
-		return $from === null || $to === null ? null : [$from, $to];
+		return $from === null ? null : [$from, $to];
 	}
 
 	public function containsPoint(float $x, float $y): bool

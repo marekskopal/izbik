@@ -57,7 +57,7 @@ final readonly class Costing
 		$price = $this->prices->find($material?->id, $surface['surface']);
 		$cost = $byLength
 			? self::times($length, $price?->pricePerLength)
-			: self::times(self::ordered($material, $area ?? 0.0, $pieces), $price?->pricePerArea);
+			: self::times(self::ordered($material, $area, $pieces), $price?->pricePerArea);
 
 		return new QuantityLineDto(
 			surface: $surface['surface'],

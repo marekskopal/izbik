@@ -10,6 +10,7 @@ use Izbik\Service\Furniture\DefinitionTextKeys;
 use Izbik\Service\Furniture\DefinitionTranslations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(DefinitionTranslations::class)]
@@ -29,9 +30,9 @@ final class DefinitionTranslationsTest extends TestCase
 		],
 	];
 
+	#[DoesNotPerformAssertions]
 	public function testTextsForWhatTheDefinitionHasAreAccepted(): void
 	{
-		$this->expectNotToPerformAssertions();
 		DefinitionTranslations::check(self::Definition + [
 			'translations' => [
 				'cs' => [

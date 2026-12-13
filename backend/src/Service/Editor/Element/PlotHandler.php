@@ -92,7 +92,7 @@ final readonly class PlotHandler implements ElementHandler
 				$ys[] = $y;
 			}
 		}
-		if (count($xs) === 0 || count($ys) === 0) {
+		if (count($xs) === 0) {
 			$half = self::DefaultHalfSide;
 
 			return [[-$half, -$half], [$half, -$half], [$half, $half], [-$half, $half]];
