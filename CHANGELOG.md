@@ -6,6 +6,18 @@ versions follow [semantic versioning](https://semver.org). Upgrading is describe
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-18
+
+### Changed
+
+- Dependency updates: FrankenPHP 1.14.2 with PHP 8.6.1, nginx 1.31.11, RabbitMQ 4.4.2, Node 26.15 and pnpm 12.29 in
+  the frontend image, Angular 22.3, ngx-translate 18.2, Symfony 8.2, PHPStan 2.4, PHPUnit 13.5, Vitest 5.1.2,
+  typescript-eslint 8.76, Mailpit 1.35 for development.
+
+### Upgrading
+
+- Nothing to change in `.env`: `make deploy` starts the new images.
+
 ## [0.8.0] - 2026-11-24
 
 ### Added
@@ -179,7 +191,8 @@ The first public beta, for running on a server of your own.
 - `make env` gives a new `.env` random database and MinIO passwords.
 - `BACKEND_CORS_ALLOWED_ORIGIN` defaults to empty (no cross-origin calls). Clear `*` in an existing `.env`.
 
-[Unreleased]: https://github.com/marekskopal/izbik/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/marekskopal/izbik/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/marekskopal/izbik/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/marekskopal/izbik/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/marekskopal/izbik/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/marekskopal/izbik/compare/v0.6.0...v0.6.1
