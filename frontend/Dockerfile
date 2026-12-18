@@ -1,7 +1,7 @@
-FROM node:26.15.0-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /app
 
-RUN npm install -g pnpm@12.28.0
+RUN npm install -g pnpm@12.29.0
 ENV PNPM_STRICT_DEP_BUILDS=false
 
 COPY ./package.json ./pnpm-lock.yaml* ./.npmrc ./pnpm-workspace.yaml ./
