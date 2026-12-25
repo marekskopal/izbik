@@ -325,7 +325,7 @@ export function cutBoard(part: ResolvedPart, cut: MultiPolygon, material: THREE.
     };
     const shapes = cut.map(([outer, ...holes]) => {
         const shape = new THREE.Shape(ring(outer));
-        shape.holes = holes.map((hole) => new THREE.Path(ring(hole)));
+        shape.holes.push(...holes.map((hole) => new THREE.Path(ring(hole))));
         return shape;
     });
     const geometry = new THREE.ExtrudeGeometry(shapes, {depth: part.h * MM, bevelEnabled: false});

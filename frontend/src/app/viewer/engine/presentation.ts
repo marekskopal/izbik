@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import {GTAOPass} from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js';
+
+import {GtaoParameters, GtaoPass} from './gtao-pass';
 
 /** How the viewer renders: `fast` for working in it, `presentation` for screenshots and shared views. */
 export type RenderQuality = 'fast' | 'presentation';
@@ -25,8 +26,7 @@ export const SunShadowRadius: Readonly<Record<RenderQuality, number>> = {fast: 3
  * Ambient occlusion, tuned for rooms: the floor along the walls, under tables and around legs darkens, open surfaces stay
  * clean. `radius` is how far (m) a surface looks for occluders; a smaller one only darkens tight contacts.
  */
-const AoParameters = {radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.6};
-const AoBlend = 1;
+const AoParameters: GtaoParameters = {radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.6};
 
 /**
  * Time (ms) the camera has to stand still before the presentation pipeline renders: while it moves, the plain scene is
@@ -46,7 +46,7 @@ const ViewTolerance = 1e-3;
  * presentation canvas is supersampled at least 2×, so this is still one occlusion sample per screen pixel; the blend
  * samples it smoothly at full resolution.
  */
-class HalfResolutionGtaoPass extends GTAOPass {
+class HalfResolutionGtaoPass extends GtaoPass {
     public override setSize(width: number, height: number): void {
         super.setSize(Math.max(1, Math.round(width / 2)), Math.max(1, Math.round(height / 2)));
     }
@@ -65,7 +65,7 @@ const MovingSamples = 4;
  */
 export class PresentationPipeline {
     private readonly composer: EffectComposer;
-    private readonly ao: GTAOPass;
+    private readonly ao: GtaoPass;
     private readonly smaa: SMAAPass;
     private readonly moving: EffectComposer;
 
@@ -78,9 +78,7 @@ export class PresentationPipeline {
         const size = renderer.getSize(new THREE.Vector2());
         this.composer = new EffectComposer(renderer);
         this.composer.addPass(new RenderPass(scene, camera));
-        this.ao = new HalfResolutionGtaoPass(scene, camera, size.x, size.y);
-        this.ao.updateGtaoMaterial(AoParameters);
-        this.ao.blendIntensity = AoBlend;
+        this.ao = new HalfResolutionGtaoPass(scene, camera, size.x, size.y, AoParameters);
         this.composer.addPass(this.ao);
         this.composer.addPass(new OutputPass());
         this.smaa = new SMAAPass();

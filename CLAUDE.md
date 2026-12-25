@@ -984,7 +984,8 @@ The current format is the text in `FurnitureTools::Format`.
   ambient occlusion, the output pass (tone mapping and colour space, so the renderer's are not applied twice) and SMAA.
   It renders at a pixel ratio of at least 2 and gives the sun a larger, softer shadow map (8192, capped by the GPU).
   The handle and measure overlay still draws after it, on the canvas. GTAO runs at half the canvas resolution
-  (`HalfResolutionGtaoPass`). While the camera moves (`viewChanged()`, until it has stood still for
+  (`HalfResolutionGtaoPass`), on our own `gtao-pass.ts`: three.js removed its WebGL `GTAOPass` in r188, so it is a port
+  of the r187 one. While the camera moves (`viewChanged()`, until it has stood still for
   `PresentationSettleMs`), `renderMoving()` renders the plain scene at the fast quality's pixel ratio into a
   multisampled buffer stretched over the canvas. `capture()` and the benchmark always render the full pipeline.
 - The pages' Display has "Presentation quality"; `ShareSettingsDto.presentation` opens a share link with it. The
