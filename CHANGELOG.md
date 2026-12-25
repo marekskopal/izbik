@@ -6,6 +6,22 @@ versions follow [semantic versioning](https://semver.org). Upgrading is describe
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-25
+
+### Changed
+
+- The 3D view runs on three.js 0.188, whose surfaces also reflect the light of the sky: most views are slightly
+  brighter, black fronts and worktops look a little greyer, and mirrors are brighter with a visible horizon line. Night
+  views look the same. three.js no longer includes the ambient occlusion of the presentation quality, so Izbik now
+  brings its own copy of it.
+- Dependency updates: FrankenPHP 1.14.3, pnpm 12.30 in the frontend image, Angular 22.3.4, marekskopal/router 2.0,
+  phpseclib 4.0.5, svg2pdf.js 2.10, PHPStan 2.4.1, PHPUnit 13.5.5, angular-eslint 22.9, typescript-eslint 8.77,
+  Playwright 1.66.
+
+### Upgrading
+
+- Nothing to change in `.env`: `make deploy` starts the new images.
+
 ## [0.8.1] - 2026-12-18
 
 ### Changed
@@ -191,7 +207,8 @@ The first public beta, for running on a server of your own.
 - `make env` gives a new `.env` random database and MinIO passwords.
 - `BACKEND_CORS_ALLOWED_ORIGIN` defaults to empty (no cross-origin calls). Clear `*` in an existing `.env`.
 
-[Unreleased]: https://github.com/marekskopal/izbik/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/marekskopal/izbik/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/marekskopal/izbik/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/marekskopal/izbik/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/marekskopal/izbik/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/marekskopal/izbik/compare/v0.6.1...v0.7.0
